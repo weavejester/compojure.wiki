@@ -16,22 +16,22 @@ This document assumes you:
 
 ## Regular Clojure Destructuring
 
-[Clojure Documentation](https://clojure.org/reference/special_forms#binding-forms)
+This is covered by the standard [Clojure Documentation](https://clojure.org/reference/special_forms#binding-forms).
 
-Passing one symbol causes the entire request map to be bound to that variable.  For example, in this code snippet:
+Passing one symbol causes the entire request map to be bound to that variable. For example:
 
 ```clojure
 (GET "/" request
   (str request))
 ```
 
-the second argument to `GET` is a single variable name.  This variable will contain the entire request map and can be used inside the code that creates the response.
+This example binds the request map to `request`.
 
-If you supply a map or symbol, Clojure's destructuring syntax will be used on the Ring request map. For example, here is how you'd bind a specific parameter to a variable using the Clojure syntax:
+A map can be passed to define a more complex destructuring:
 
 ```clojure
-(GET "/user/:id" {{userId :id} :params}
-  (str "The user ID is " userId))
+(GET "/user" {{:keys [user-id]} :session}
+  (str "The current user is " user-id))
 ```
 
 
