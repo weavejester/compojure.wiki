@@ -13,6 +13,7 @@ This document assumes you:
 2. understand [Clojure destructuring](https://clojure.org/reference/special_forms#binding-forms).
 3. are familiar with [Ring concepts](https://github.com/ring-clojure/ring/wiki/Concepts), especially the [request map](https://github.com/ring-clojure/ring/wiki/Concepts#requests).
 
+Note that many of the examples in this document assume that common Ring middleware has already been applied to the request. [Ring-Defaults](https://github.com/ring-clojure/ring-defaults) provides a quick way of applying this middleware.
 
 ## Regular Clojure Destructuring
 
