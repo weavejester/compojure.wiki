@@ -7,7 +7,7 @@ This page explains Compojure destructuring, but there is a [Quick Reference at t
 
 ## Prerequisite Knowledge
 
-This documents assumes you:
+This document assumes you:
 
 1. have read the previous wiki pages.
 1. understand [Clojure destructuring](https://clojure.org/reference/special_forms#binding-forms).
