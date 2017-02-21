@@ -154,7 +154,7 @@ In the above case, the parameter `x` will be passed through the `as-int` functio
 
 The [compojure.coercions](https://weavejester.github.io/compojure/compojure.coercions.html) namespace contains two built-in coercions, `as-int` and `as-uuid`.
 
-# Quick Reference
+## Examples
 
 #### Regular Clojure Destructuring
 
@@ -180,6 +180,8 @@ The [compojure.coercions](https://weavejester.github.io/compojure/compojure.coer
 
 #### Compojure Specific Destructuring
 
+Binding a paramter in the route:
+
 ```clojure
 (GET "/user/:id" [id]
   (str "The user ID is " id))
@@ -188,7 +190,7 @@ The [compojure.coercions](https://weavejester.github.io/compojure/compojure.coer
 ; The user ID is jack
 ```
 
-* Binding multiple parameters:
+Binding a route parameter and query parameter:
 
 ```clojure
 (GET "/user/:id" [id greeting]
@@ -198,6 +200,8 @@ The [compojure.coercions](https://weavejester.github.io/compojure/compojure.coer
 ; <h1>farewell user jack</h2>
 ```
 
+Binding three query parameters:
+
 ```clojure
 (GET "/foobar" [x y z]
   (str x ", " y ", " z))
@@ -206,7 +210,7 @@ The [compojure.coercions](https://weavejester.github.io/compojure/compojure.coer
 ; foo, bar, baz
 ```
 
-* Mapping unassigned parameters:
+Mapping unassigned parameters:
 
 ```clojure
 (GET "/foobar" [x y & z]
@@ -216,7 +220,7 @@ The [compojure.coercions](https://weavejester.github.io/compojure/compojure.coer
 ; foo, bar, {:z "baz", :w "qux"}
 ```
 
-* Binding parameters and the entire request map:
+Binding parameters and the entire request map:
 
 ```clojure
 (GET "/foobar" [x y :as r]
@@ -226,7 +230,7 @@ The [compojure.coercions](https://weavejester.github.io/compojure/compojure.coer
 ; foo, bar, {:server-port 3000, ...}
 ```
 
-* Binding specific keys from the request map:
+Binding specific keys from the request map:
 
 ```clojure
 (GET "/foobar" [x y :as {u :uri rm :request-method}]
