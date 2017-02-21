@@ -13,8 +13,6 @@ This document assumes you:
 2. understand [Clojure destructuring](https://clojure.org/reference/special_forms#binding-forms).
 3. are familiar with [Ring concepts](https://github.com/ring-clojure/ring/wiki/Concepts), especially the [request map](https://github.com/ring-clojure/ring/wiki/Concepts#requests).
 
-Note, all the code snippets on this page belong inside a `(defroutes)` call.
-
 
 ## Regular Clojure Destructuring
 
