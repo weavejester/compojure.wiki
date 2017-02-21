@@ -101,7 +101,7 @@ we can see that the variable `x` has been assigned the value of "foo", `y` has b
 
 This behaviour is analogous to the "&" as it is used in normal Clojure bindings. The difference is that instead of getting the unbound remainder as a list, we get the unbound remainder as a map.
 
-#### Request binding
+### Request binding
 
 If you want to access other parts of the request map, you can use the `:as` keyword to assign the entire request map to a symbol:
 
@@ -141,7 +141,7 @@ The request URI was "/foobar"
 The request method was ":get"
 ```
 
-#### Parameter coercion
+### Parameter coercion
 
 As of Compojure 1.4.0, you can also supply coercion functions for parameters using the `:<<` keyword:
 
