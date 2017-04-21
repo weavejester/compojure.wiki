@@ -241,3 +241,17 @@ Binding specific keys from the request map:
 ; Output for "GET /foobar?x=foo&y=bar"
 ; 'x' is "foo" 'y' is "bar" The request URI was "/foobar" The request method was ":get"
 ```
+
+Processing a POST-request:
+
+```clojure
+(POST "/foobar" [foo]
+       (str "foo: " bar))
+```
+```
+$ curl --data "foo=bar" "http://localhost:3000/foobar"
+```
+```clojure
+; Output for "POST /foobar foo=bar"
+; 'foo: bar'
+```
