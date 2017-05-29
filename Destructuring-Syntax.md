@@ -116,19 +116,19 @@ The above route will have the following variable assignments
 x = "foo"
 y = "bar"
 r = {:request-method :get
-      :uri "/foobar"
-      :headers {}
-      :params {:x "foo", :y "bar", :z "baz", :w "qux"}}
+     :uri            "/foobar"
+     :headers        {}
+     :params         {:x "foo", :y "bar", :z "baz", :w "qux"}}
 ```
 
 You can also bind a Clojure destructuring map to the `:as` keyword. This will allow specific keys in the request map to get bound to a named variable and the rest of the request map will not be bound (i.e. the rest of the request map will not be available to the code that creates the response).  Here's how to use the `:as` keyword to get only specific keys from the request map:
 
 ```clojure
 (GET "/foobar" [x y :as {u :uri rm :request-method}]
-       (str "'x' is \"" x "\"\n"
-            "'y' is \"" y "\"\n"
-            "The request URI was \"" u "\"\n"
-            "The request method was \"" rm "\""))
+  (str "'x' is \"" x "\"\n"
+       "'y' is \"" y "\"\n"
+       "The request URI was \"" u "\"\n"
+       "The request method was \"" rm "\""))
 ```
 
 Again, using cURL we can see how the variables get assigned:
@@ -167,14 +167,14 @@ The [compojure.coercions](https://weavejester.github.io/compojure/compojure.coer
 ; {:server-port 3000, :form-params {}, :compojure/route [:get "/"], ...}
 ```
 
-* Bind a specific parameter:
+* Bind a specific part of the request map:
 
 ```clojure
-(GET "/user/:id" {{userId :id} :params}
-  (str "The user ID is " userId))
+(GET "/user" {{:keys [user-id]} :session}
+  (str "The current user ID is " user-id))
 
-; Output for "GET /user/jack"
-; The user ID is jack
+; Output for "GET /user" for a logged in user 'jack'
+; The current user ID is jack
 ```
 
 #### Compojure Specific Destructuring
