@@ -179,7 +179,7 @@ The [compojure.coercions](https://weavejester.github.io/compojure/compojure.coer
 
 #### Compojure Specific Destructuring
 
-Binding a paramter in the route:
+Binding a parameter in the route:
 
 ```clojure
 (GET "/user/:id" [id]
@@ -233,25 +233,18 @@ Binding specific keys from the request map:
 
 ```clojure
 (GET "/foobar" [x y :as {u :uri rm :request-method}]
-       (str "'x' is \"" x "\"\n"
-            "'y' is \"" y "\"\n"
-            "The request URI was \"" u "\"\n"
-            "The request method was \"" rm "\""))
+  (str "'x' is \"" x "\"\n"
+       "'y' is \"" y "\"\n"
+       "The request URI was \"" u "\"\n"
+       "The request method was \"" rm "\""))
 
 ; Output for "GET /foobar?x=foo&y=bar"
 ; 'x' is "foo" 'y' is "bar" The request URI was "/foobar" The request method was ":get"
 ```
 
-Processing a POST-request:
+Binding a POST form parameter:
 
 ```clojure
-(POST "/foobar" [foo]
-       (str "foo: " bar))
-```
-```
-$ curl --data "foo=bar" "http://localhost:3000/foobar"
-```
-```clojure
-; Output for "POST /foobar foo=bar"
-; 'foo: bar'
+(POST "/foo" [name]
+  (create-foo name))
 ```
