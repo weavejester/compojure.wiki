@@ -13,5 +13,9 @@ You can add the following code to your `init.el` file to get better indentation 
   (DELETE 2)
   (HEAD 2)
   (ANY 2)
+  (OPTIONS 2)
+  (PATCH 2)
+  (rfn 2)
+  (let-routes 1)
   (context 2))
 ```
