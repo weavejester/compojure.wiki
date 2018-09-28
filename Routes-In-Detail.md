@@ -66,7 +66,7 @@ Note that you can always capture the request map like so:
 (GET "/" request (str request))
 ```
 
-This will return your request map as string as response.
+This will return your request map as a string as the response.
 
 See [[Destructuring Syntax part|Destructuring-Syntax]] for detailed description.
 
