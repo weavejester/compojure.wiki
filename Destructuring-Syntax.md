@@ -52,11 +52,17 @@ Query parameters are handled in the same way. Building on our example from an ea
   (str "<h1>" greeting " user " id "</h1>"))
 ```
 
-The basic action of destructuring happens for query-params:
+We can add more variables to the query-string and destructure elegantly.
+The basic action of destructuring happens for query-params in the url string:
 
 ```clojure
 (GET "/action?author=sid&postnum=75&jdetail=12" [author postnum jdetail]
   (str "<h1>" author " " postnum " " detail "</h1>"))
+; will output the values of author, postnum, and detail
+; in an h1 block
+; e.g. sid 75 12
+; good for returning a particular page or post id via destructuring
+
 ```
 
 Some cURL examples demonstrating usage of the above route:
