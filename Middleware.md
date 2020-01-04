@@ -51,10 +51,10 @@ For example, instead of taking the user ID from the session, perhaps we want to 
 To solve this problem, we can use `wrap-routes`:
 
 ```clojure
-(wrap-routes wrap-current-user
- (context "/user" {:keys [user]}
-   (GET  "/current" ...)
-   (POST "/current" ...)))
+(-> (context "/user" {:keys [user]}
+      (GET  "/current" ...)
+      (POST "/current" ...))
+    (wrap-routes wrap-current-user))
 ```
 
 The `wrap-routes` function ensures that if the route matches, the middleware will be applied, and if it doesn't, then it won't be. This can be particularly useful when dealing with middleware that reads from the request body, or that has other side-effectful operations.
