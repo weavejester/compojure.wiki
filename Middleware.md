@@ -57,4 +57,4 @@ To solve this problem, we can use `wrap-routes`:
    (POST "/current" ...)))
 ```
 
-If the route matches, the middleware will be applied. If it doesn't, then the middleware will not be. This can be particularly useful when dealing with middleware that reads from the request body, or that has other side-effectful operations.
+The `wrap-routes` function ensures that if the route matches, the middleware will be applied, and if it doesn't, then it won't be. This can be particularly useful when dealing with middleware that reads from the request body, or that has other side-effectful operations.
