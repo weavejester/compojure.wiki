@@ -7,6 +7,5 @@ This page lists some pitfalls that may not be obvious to users. Feel free to add
     * Ex: If you have two sets of routes in the same stack each using the `wrap-params` middleware. Only the first routes would have the params.
 
 ##### How do I make trailing slashes optional for a route?
-    
-* Compojure does not [yet](https://github.com/weavejester/compojure/issues/68) automatically redirect requests for URIs with trailing slashes to handlers matching non-trailing-slash routes. For now, consider using a middleware function to chomp the slash from the end of the URI or to call a handler which redirects to the proper route. 
-    * Ex: [trailing-slash-middleware](https://gist.github.com/dannypurcell/8215411)
+
+* Use the [remove-trailing-slash](https://weavejester.github.io/compojure/compojure.middleware.html#var-remove-trailing-slash) middleware.
